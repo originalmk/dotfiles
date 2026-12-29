@@ -10,7 +10,6 @@ vim.opt.colorcolumn = "100"
 vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#444b6a" })
 vim.opt.scrolloff = 8
 
-vim.lsp.enable("gopls")
 vim.lsp.config('elixirls', {
     cmd = { "elixir-ls" };
 })
@@ -21,6 +20,16 @@ vim.lsp.enable("zls")
 vim.lsp.enable("pylsp")
 vim.lsp.enable("rust_analyzer")
 vim.lsp.enable("julials")
+vim.lsp.enable("gopls")
+
+-- GNU Assembly config
+vim.lsp.config('asm_lsp', {
+  cmd = { 'asm-lsp' },
+  filetypes = { 'asm' },
+  root_markers = { '.asm-lsp.toml', '.git' },
+})
+vim.lsp.enable('asm_lsp')
+vim.filetype.add({ extension = { gas = 'asm' } })
 
 vim.diagnostic.config({
 	virtual_text = true
